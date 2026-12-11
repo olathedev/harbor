@@ -23,7 +23,7 @@ codesign --force --sign - "$APP" >/dev/null 2>&1
 echo "Built $APP"
 
 if [[ "${1:-}" == "--install" ]]; then
-  pkill -x Harbor 2>/dev/null || true
+  pkill -x Harbor 2>/dev/null && sleep 1 || true
   mkdir -p ~/Applications
   rm -rf ~/Applications/Harbor.app
   cp -R "$APP" ~/Applications/
