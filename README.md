@@ -21,7 +21,7 @@ Running five dev servers and can't remember which one is on `:3000`? Harbor sits
 - **Stop safely.** Hover and click ✕, then click **Stop** to confirm. ⌥-click force kills (`SIGKILL`).
 - **Search.** Filter by port, project, command or framework.
 - **Quiet about the noise.** System and app listeners (AirPlay, Spotify, editor helpers…) are tucked away under *Other listeners*.
-- **Network badge.** A wifi icon marks servers bound to all interfaces, so other devices on your network can reach them.
+- **Network badge.** A small globe marks servers bound to all interfaces, so other devices on your network can reach them.
 - **Right-click** any row for *Copy PID*, *Reveal Folder in Finder* and *Force Kill*.
 - **Launch at Login**, from the ⋯ menu.
 
