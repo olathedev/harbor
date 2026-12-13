@@ -27,7 +27,25 @@ Running five dev servers and can't remember which one is on `:3000`? Harbor sits
 
 ## Install
 
-Needs macOS 13 or later and the Xcode Command Line Tools (`xcode-select --install`).
+Needs macOS 13 or later. Works on Apple silicon and Intel Macs.
+
+### Download
+
+1. Download **Harbor.dmg** from the [latest release](https://github.com/olathedev/harbor/releases/latest).
+2. Open it and drag **Harbor** onto **Applications**.
+3. Open Harbor. Look for the ⛴ ferry in your menu bar.
+
+Harbor isn't notarized by Apple yet, so the first time you open it macOS says it can't verify the app. Click **Done**, then go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Harbor. You only need to do this once.
+
+Or, from Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Harbor.app
+```
+
+### Build from source
+
+Needs the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/olathedev/harbor.git
@@ -37,7 +55,7 @@ cd harbor
 
 That builds a universal app (Apple silicon + Intel), copies it to `~/Applications/Harbor.app` and launches it. Look for the ⛴ ferry in your menu bar.
 
-To build without installing, run `./build.sh`; the app lands in `build/Harbor.app`.
+To build without installing, run `./build.sh`; the app lands in `build/Harbor.app`. To make release files (`dist/Harbor.dmg` and `dist/Harbor.zip`), run `./scripts/release.sh`.
 
 ## How it works
 
@@ -70,6 +88,7 @@ Sources/
 scripts/
   make-icon.swift Draws the app icon
   make-icon.sh    Turns it into Resources/AppIcon.icns
+  release.sh      Builds Harbor.dmg and Harbor.zip for a release
 build.sh          Builds (and optionally installs) Harbor.app
 ```
 
